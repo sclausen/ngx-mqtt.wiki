@@ -1,12 +1,13 @@
 #API
 
-## MqttService(options: MqttServiceOptions)
+## MqttService(options?: MqttServiceOptions, client?: MQTT.Client)
 
 * `options` is the client connection options. Defaults:
   * `hostname`:`localhost`
   * `port`:`443`
   * `protocol`:`ws`
   * `path`:`mqtt`
+* `client` is a already created MQTT.js client instance
 
 ## MqttService#observe(filter: string)
 With this method, you can observe messages for a mqtt topic.
