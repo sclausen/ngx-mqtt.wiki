@@ -3,10 +3,11 @@
 ## MqttService(options?: MqttServiceOptions, client?: MQTT.Client)
 
 * `options` is the client connection options. Defaults:
-  * `hostname`:`localhost`
-  * `port`:`443`
-  * `protocol`:`ws`
-  * `path`:`mqtt`
+  * `connectOnCreate`: `true`
+  * `hostname`:`'localhost'`
+  * `port`:`1884`
+  * `protocol`:`'ws'`
+  * `path`:`'/'`
 * `client` is a already created MQTT.js client instance
 
 ## MqttService#observe(filter: string)
@@ -25,7 +26,16 @@ This method publishes a message for a topic with optional options. The returned 
   * `qos` the qos level
   * `retain` set to `true` if message should be retained
 
-# MqttService#filterMatchesTopic(filter: string, topic: string)
+## MqttService#unsafePublish(topic: string, message: any, [options: PublishOptions])
+This method publishes a message for a topic with optional options. Although this method does return void, it will throw an error, if the publication fails
+
+* `topic` the topic to publish the message to
+* `message` any message to publish
+* `options` the options to publish with
+  * `qos` the qos level
+  * `retain` set to `true` if message should be retained
+
+## MqttService#filterMatchesTopic(filter: string, topic: string)
 This static method shall be used to determine whether an MQTT topic matches a given filter. The matching rules are specified in the MQTT standard documenation and in the library test suite.
 
 * `filter` A filter may contain wildcards like '#' and '+'.
