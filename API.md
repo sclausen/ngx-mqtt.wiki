@@ -1,4 +1,4 @@
-#API
+# API
 
 ## MqttService(options?: MqttServiceOptions, client?: MQTT.Client)
 
