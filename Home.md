@@ -1,1 +1,1 @@
-Welcome to the angular2-mqtt wiki!
+Welcome to the ngx-mqtt wiki!
